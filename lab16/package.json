@@ -1,0 +1,13 @@
+{
+  "name": "lab16-variant23",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "task1": "node task1.js", "task2": "node task2.js", "task3": "node task3.js", "task4": "node task4.js", "task5": "node task5.js" },
+  "dependencies": {
+    "express": "^5.1.0", "compression": "^1.8.1", "express-rate-limit": "^8.0.0",
+    "jsonwebtoken": "^9.0.2", "joi": "^18.0.0", "swagger-ui-express": "^5.0.1",
+    "multer": "^2.0.2", "csv-parse": "^6.1.0"
+  }
+}
