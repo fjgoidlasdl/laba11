@@ -1,0 +1,13 @@
+{
+  "name": "lab19-variant23",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "task1": "node basic.js",
+    "task2": "node subscriptions.js",
+    "task3": "node database-demo.js",
+    "task4": "node plugins.js",
+    "task5": "node server.js"
+  }
+}
