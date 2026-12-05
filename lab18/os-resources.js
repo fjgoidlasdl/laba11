@@ -1,0 +1,12 @@
+import os from 'node:os';
+import { group, resources } from './system.js';
+const demo=process.argv.includes('--demo-low-memory');
+const r=resources(demo ? os.totalmem()*0.15 : undefined);
+console.log('Gruppa:',group);
+console.log('Processor:',r.model,'| Logicheskih yader:',r.cores);
+console.log('Chastoty yader (MHz):',r.speeds.join(', '));
+console.log('Srednyaya chastota:',r.averageMHz.toFixed(1),'MHz');
+if(demo) console.log('Testovyi primer: svobodno 15% pamyati');
+console.log('Pamyat:',r.totalGiB.toFixed(2),'GiB | Svobodno:',r.freeGiB.toFixed(2),'GiB | Zanyato:',r.usedPercent.toFixed(1)+'%');
+console.log('Nagruzka za 1/5/15 minut:',r.load?.join(', ') || 'Nedostupna v Windows');
+if(r.usedPercent>80) console.warn('Preduprezhdenie: svobodno menshe 20% pamyati');
