@@ -1,0 +1,38 @@
+name: Lab 24
+on:
+  push:
+    branches: [ci/lab24]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab24
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:coverage
+      - name: Build and verify staging
+        run: |
+          export JWT_SECRET="$(openssl rand -hex 32)"
+          docker compose up --build -d
+          for i in $(seq 1 30); do curl -fsS http://localhost:3024/ready && break; sleep 2; done
+          curl -fsS http://localhost:3024/health
+          docker compose ps
+          docker compose logs --tail 4 app
+      - name: Publish verified image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/lab24:$GITHUB_SHA"
+          docker tag lab24-users:local "$image"
+          docker push "$image"
