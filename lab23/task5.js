@@ -1,5 +1,6 @@
+import { publishChanges } from './streams/students.js';
 import Koa from 'koa';
-import { WebSocketServer, WebSocket } from 'ws';
+import { WebSocketServer } from 'ws';
 import { client, db, initialize, metrics } from './config/db.js';
 import { StudentDAO } from './dao/student.js';
 import { studentRoutes } from './routes/students.js';
@@ -34,15 +35,4 @@ async function stop() {
 }
 process.once('SIGINT', stop);
 process.once('SIGTERM', stop);
-console.log('Change Stream zapushchen');
-try {
-  for await (const event of stream) {
-    invalidate();
-    const msg = { operation: event.operationType, id: event.documentKey?._id };
-    console.log('[Change Stream]', JSON.stringify(msg));
-    for (const peer of ws.clients)
-      if (peer.readyState === WebSocket.OPEN) peer.send(JSON.stringify(msg));
-  }
-} finally {
-  await stream.close();
-}
+await publishChanges(stream, ws, invalidate);

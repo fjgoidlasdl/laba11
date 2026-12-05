@@ -1,34 +1,11 @@
 import Router from '@koa/router';
+import { handlers } from '../controllers/students.js';
+import { Cache } from '../services/cache.js';
 export function studentRoutes(dao, extra, metrics) {
   const r = new Router(),
     prefix = '/api/students',
-    cache = new Map();
-  let hits = 0,
-    misses = 0;
-  const read = (fn) => async (ctx) => {
-    const key = ctx.url,
-      entry = cache.get(key);
-    if (entry && entry.until > Date.now()) {
-      hits++;
-      ctx.set('X-Cache', 'HIT');
-      ctx.body = entry.value;
-      return;
-    }
-    const value = await fn(ctx);
-    if (!value) ctx.throw(404, 'Zapis ne naidena');
-    misses++;
-    ctx.set('X-Cache', 'MISS');
-    ctx.body = value;
-    if (cache.size >= 128) cache.delete(cache.keys().next().value);
-    cache.set(key, { value, until: Date.now() + 60000 });
-  };
-  const write = (fn, status) => async (ctx) => {
-    const value = await fn(ctx);
-    if (!value) ctx.throw(404, 'Zapis ne naidena');
-    cache.clear();
-    ctx.status = status;
-    ctx.body = value;
-  };
+    cache = new Cache();
+  const { read, write } = handlers(cache);
   r.get(
     prefix,
     read((ctx) => dao.findAll(ctx.query))
@@ -62,7 +39,7 @@ export function studentRoutes(dao, extra, metrics) {
     write((ctx) => dao.delete(ctx.params.id), 200)
   );
   r.get('/api/cache/stats', (ctx) => {
-    ctx.body = { hits, misses, entries: cache.size, ttl: 60 };
+    ctx.body = cache.stats();
   });
   r.get('/api/metrics', (ctx) => {
     ctx.body = {
