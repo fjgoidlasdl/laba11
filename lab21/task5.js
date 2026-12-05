@@ -94,6 +94,12 @@ chain[4].on('pause', () => {
     console.log('Backpressure: pauza pri polnom bufere');
 });
 
+const streamErrors = new Map();
+for (const [index, stream] of chain.entries()) {
+  stream.on('error', (error) => {
+    if (!streamErrors.has(error)) streamErrors.set(error, index + 1);
+  });
+}
 const controller = new AbortController();
 const timeout = Number(process.env.TIMEOUT_MS || 10000);
 const timer = setTimeout(() => controller.abort(), timeout);
@@ -128,6 +134,18 @@ try {
   );
 } catch (e) {
   await rm('output/students.part', { force: true });
+  for (const [error, index] of streamErrors) {
+    await appendFile(
+      'output/errors.log',
+      '[' +
+        new Date().toISOString() +
+        '] Potok ' +
+        index +
+        ': ' +
+        error.name +
+        '\n'
+    );
+  }
   console.error('Konveier ostanovlen:', e.name);
   process.exitCode = 1;
 } finally {
