@@ -1,0 +1,17 @@
+{
+  "name": "lab20-variant23",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "task1": "node http-server.js",
+    "task2": "node http-headers.js",
+    "task3": "node http-body.js",
+    "task4": "node http-router.js",
+    "task5": "node http-advanced.js",
+    "cert": "node certificate.js"
+  }
+}
