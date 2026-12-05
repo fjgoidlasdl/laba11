@@ -1,0 +1,30 @@
+{
+  "name": "lab17-variant23",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "task1": "node cli.js",
+    "task2": "node options.js",
+    "task3": "node init.js",
+    "task4": "node process.js",
+    "task5": "node bin/my-cli.js",
+    "test": "mocha tests/*.test.js",
+    "binary": "pkg bin/my-cli.js --targets node22-win-x64 --output output/my-cli.exe"
+  },
+  "bin": {
+    "my-cli": "bin/my-cli.js"
+  },
+  "dependencies": {
+    "commander": "12.1.0",
+    "inquirer": "8.2.6",
+    "chalk": "4.1.2",
+    "ora": "5.4.1",
+    "cli-progress": "3.12.0",
+    "pdfkit": "0.17.2"
+  },
+  "devDependencies": {
+    "mocha": "11.7.5",
+    "@yao-pkg/pkg": "6.12.0"
+  }
+}
