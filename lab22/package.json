@@ -1,0 +1,22 @@
+{
+  "name": "lab22-variant23",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "task1": "node task1.js",
+    "task2": "node task2.js",
+    "task3": "node task3.js",
+    "task4": "node task4.js",
+    "task5": "node task5.js",
+    "migrate": "node migrations/run.js",
+    "migrate:rollback": "node migrations/run.js --rollback"
+  },
+  "dependencies": {
+    "koa": "3.3.0",
+    "@koa/router": "15.7.1",
+    "koa-bodyparser": "4.4.1",
+    "joi": "18.3.2",
+    "mysql2": "^3.15.0"
+  }
+}
